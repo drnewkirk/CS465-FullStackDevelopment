@@ -1,0 +1,15 @@
+<!-- <pre>{{trips | json}}</pre> -->
+<div>
+  <button (click)="addTrip()" class="btn btn-info">Add Trip</button>
+</div>
+<div class="row">
+  <!-- not using *ngfor because IDE keeps freaking out over it being depreciated-->
+  @for (trip of trips(); track trip.code) {
+  <div class="col-md-4">
+    <app-trip-card [trip]="trip" class="card-deck mt-2"></app-trip-card>
+  </div>
+  }
+</div>
+
+
+

@@ -12,9 +12,13 @@ var apiRouter = require('./app_api/routes/index');
 var handlebars = require('hbs');
 
 require('./app_api/models/db');
+require('dotenv').config();
 
 var app = express();
 
+//wiring in the passport module
+var passport = require('passport');
+require('./app_api/config/passport');
 // view engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 
@@ -29,7 +33,21 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+//initalizer for passport module
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
+
+//Unauthorized login 401 error
+app.use((err, req, res, next) => {
+  if(err.name === 'UnauthorizedError') {
+    res
+        .status(401)
+        .json({"message": err.name + ": " + err.message});
+  }
+});
+
 // Enable CORS
+// The Angular admin app runs on port 4200 during development and calls this API on port 3000.
 app.use('/api', (req, res, next) => {
   res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');

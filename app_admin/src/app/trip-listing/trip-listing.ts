@@ -4,6 +4,7 @@ import {TripCard} from '../trip-card/trip-card';
 import { TripData } from '../services/trip-data';
 import { Trip } from '../models/trip';
 import { Router } from '@angular/router';
+import { Authentication } from '../services/authentication';
 
 
 @Component({
@@ -21,7 +22,8 @@ export class TripListing implements OnInit {
 
   constructor(
     private tripData: TripData,
-    private router : Router
+    private router : Router,
+    private authenticationService: Authentication
     ) {
     console.log("TripListing constructor");
   }
@@ -31,6 +33,7 @@ export class TripListing implements OnInit {
   }
 
   private getStuff(): void {
+    // Fetch the latest catalog and keep the listing status in sync with its size.
     this.tripData.getTrips()
       .subscribe({
         next: (value: Trip[]) => {
@@ -54,4 +57,9 @@ export class TripListing implements OnInit {
     console.log("TripListing ngOnInit");
     this.getStuff();
   }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
 }
+

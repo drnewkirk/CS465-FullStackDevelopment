@@ -25,7 +25,7 @@ export class EditTrip implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Retrieve stashed trip ID
+    // The trip card stores the selected code before routing to this editor.
     this.tripCode = localStorage.getItem('tripCode') || '';
 
     if (!this.tripCode) {
@@ -37,6 +37,7 @@ export class EditTrip implements OnInit {
     console.log('EditTripComponent::ngOnInit');
     console.log('tripcode: ' + this.tripCode);
 
+    // Build the edit form with required fields before loading the saved values.
     this.editForm = this.formBuilder.group({
       _id: [],
       code: [this.tripCode, Validators.required],
@@ -49,6 +50,7 @@ export class EditTrip implements OnInit {
       description: ['', Validators.required]
     });
 
+    // Load the selected trip and populate the form when the API responds.
     this.tripDataService.getTrip(this.tripCode).subscribe({
       next: (value: any) => {
         this.trip = value;
@@ -72,7 +74,7 @@ export class EditTrip implements OnInit {
   public onSubmit(): void {
     this.submitted = true;
 
-
+    // Only send a complete form; return to the listing after a successful update.
     if (this.editForm.valid) {
       this.tripDataService.updateTrip(this.tripCode, this.editForm.value).subscribe({
         next: (value: any) => {

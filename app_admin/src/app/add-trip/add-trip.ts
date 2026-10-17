@@ -22,6 +22,7 @@ export class AddTrip implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // Require every field expected by the trip API before allowing submission.
     this.addForm = this.formBuilder.group({
       //_id: ['', Validators.required],
       code: ['', Validators.required],
@@ -37,6 +38,7 @@ export class AddTrip implements OnInit {
 
   public onSubmit(): void {
     this.submitted = true;
+    // Save valid form data through the shared API service, then return to the list.
     if (this.addForm.valid) {
       this.tripService.addTrip(this.addForm.value)
         .subscribe({

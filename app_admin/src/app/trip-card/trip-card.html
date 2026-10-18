@@ -1,19 +1,35 @@
 
-<div class="card">
-  <div class="card-header">{{ trip.name }}</div>
-  <img src="assets/images/{{ trip.image }}"
-       alt="trip thumbnail" class="card-img-top">
+<div class="card trip-card">
+  <div class="card-header">
+    {{ trip.name }}
+  </div>
+
+  <img
+    src="assets/images/{{ trip.image }}"
+    alt="Trip to {{ trip.name }}"
+    class="card-img-top trip-image">
+
   <div class="card-body">
-    <h6 class="card-subtitle mb-2 text-muted">
+    <h6 class="card-subtitle text-muted">
       {{ trip.resort }}
     </h6>
-    <p class="card-subtitle mt-3 mb-3 text-muted">
-      {{trip.length}} only {{trip.perPerson|currency:'USD':'symbol'}} per person
+
+    <p class="trip-price">
+      {{ trip.length }} only
+      {{ trip.perPerson | currency:'USD':'symbol' }} per person
     </p>
-    <p class="card-text" [innerHTML]="trip.description">
+
+    <p
+      class="card-text trip-description"
+      [innerHTML]="trip.description">
     </p>
-    <div *ngIf="isLoggedIn()">
-      <button (click)="editTrip(trip)" class="btn btn-info">Edit Trip</button>
+
+    <div class="trip-actions" *ngIf="isLoggedIn()">
+      <button
+        (click)="editTrip(trip)"
+        class="btn btn-info">
+        Edit Trip
+      </button>
     </div>
   </div>
 </div>

@@ -92,7 +92,8 @@ f['perPerson'].errors }">
              placeholder="Description" class="form-control"
              [ngClass]="{ 'is-invalid': submitted &&
 f['description'].errors }">
-      <div *ngIf="f['description'].errors?.['required']">
+      <!-- Show this warning after Save is clicked, like the other field warnings. -->
+      <div *ngIf="submitted && f['description'].errors?.['required']">
         Description is required
       </div>
     </div>

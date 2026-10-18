@@ -11,16 +11,8 @@ export class jwtInterceptor implements HttpInterceptor{
   constructor(private authenticationService: Authentication){}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    var isAuthAPI : boolean;
-
-    // console.log('Interceptor::URL' + request.url);
-    if(request.url.startsWith('login') ||
-      request.url.startsWith('register')) {
-      isAuthAPI = true;
-    }
-    else {
-      isAuthAPI = false;
-    }
+    // Login and registration happen before a token exists, so leave them public.
+    const isAuthAPI = /\/api\/(login|register)$/.test(request.url);
     if(this.authenticationService.isLoggedIn() && !isAuthAPI) {
       let token = this.authenticationService.getToken();
 // console.log(token);

@@ -24,4 +24,12 @@ export class navbar implements OnInit {
     this.authenticationService.logout();
     window.location.href = '/';
   }
+
+  menuOpen = false;
+
+  // Close the drawer after a link is selected or the backdrop is clicked.
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
 }

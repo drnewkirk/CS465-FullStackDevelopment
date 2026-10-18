@@ -1,0 +1,38 @@
+<main class="home-page">
+  <!-- Welcome text and the Travlr logo sit beside the slideshow on wide screens. -->
+  <section class="home-intro" aria-labelledby="home-title">
+    <img class="home-logo" src="/assets/images/logo.png" alt="Travlr Getaways">
+    <h1 id="home-title">Find your next getaway</h1>
+    <p>Explore tropical destinations and make your next trip unforgettable.</p>
+    <a class="travel-link" routerLink="/travel">Browse trips</a>
+  </section>
+
+  <!-- The main image links to the trip list; the side arrows change the image. -->
+  <section class="home-slideshow" aria-label="Featured travel destinations">
+    <a class="slideshow-link" routerLink="/travel" aria-label="Browse available trips">
+      <img
+        class="slideshow-image"
+        [src]="slides[currentSlide()].src"
+        [alt]="slides[currentSlide()].alt">
+    </a>
+    <button
+      class="slide-control slide-previous"
+      type="button"
+      aria-label="Previous image"
+      (click)="previousSlide()">
+      <span aria-hidden="true">&#10094;</span>
+    </button>
+    <button
+      class="slide-control slide-next"
+      type="button"
+      aria-label="Next image"
+      (click)="nextSlide()">
+      <span aria-hidden="true">&#10095;</span>
+    </button>
+    <div class="slide-indicators" aria-hidden="true">
+      @for (slide of slides; track slide.src; let i = $index) {
+        <span [class.active]="i === currentSlide()"></span>
+      }
+    </div>
+  </section>
+</main>

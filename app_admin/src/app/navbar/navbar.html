@@ -1,24 +1,78 @@
-<nav class="navbar navbar-expand navbar-light bg-light">
-  <a class="navbar-brand" href="#"><img
-    src="/assets/images/logo.png"></a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse"
-          data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
-          aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
+
+<nav class="travel-navbar">
+  <a class="navbar-logo" routerLink="" aria-label="Travlr home">
+    <img src="/assets/images/logo.png" alt="Travlr Getaways">
+  </a>
+
+  <!-- The dark backdrop lets visitors close the drawer by clicking outside it. -->
+  <button
+    class="menu-toggle"
+    type="button"
+    (click)="menuOpen = !menuOpen"
+    [attr.aria-expanded]="menuOpen"
+    aria-label="Toggle navigation menu">
+    <span></span>
+    <span></span>
+    <span></span>
   </button>
-  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-    <div class="navbar-nav">
-      <a class="nav-link active" routerLink="">Trips<span class="
-sr-only "></span></a>
+
+  <button
+    *ngIf="menuOpen"
+    class="menu-backdrop"
+    type="button"
+    aria-label="Close navigation menu"
+    (click)="closeMenu()">
+  </button>
+
+  <!-- This panel slides in from the right when the hamburger button is pressed. -->
+  <div class="navbar-menu" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
+    <div class="menu-heading">
+      <span>Menu</span>
+      <button
+        class="menu-close"
+        type="button"
+        aria-label="Close navigation menu"
+        (click)="closeMenu()">
+        &times;
+      </button>
     </div>
-  </div>
-  <div class="navbar-end ">
-    <a class="nav-item" routerLink="login" *ngIf="!isLoggedIn()">
-      <span class="has-icon-left">Log In</span>
+
+    <a class="nav-item" routerLink="/travel" (click)="closeMenu()">Travel</a>
+    <a class="nav-item" routerLink="news" (click)="closeMenu()">News</a>
+
+    <a
+      class="nav-item"
+      routerLink="reservations"
+      *ngIf="isLoggedIn()"
+      (click)="closeMenu()">
+      Reservations
     </a>
-    <a class="nav-item active" (click)="onLogout()"
-       *ngIf="isLoggedIn()">
-      <span class="has-icon-left ">Log Out</span>
+
+    <a
+      class="nav-item"
+      routerLink="admin"
+      *ngIf="isLoggedIn()"
+      (click)="closeMenu()">
+      Admin
+    </a>
+
+    <a class="nav-item" routerLink="checkout" (click)="closeMenu()">
+      Checkout
+    </a>
+
+    <a
+      class="nav-item"
+      routerLink="login"
+      *ngIf="!isLoggedIn()"
+      (click)="closeMenu()">
+      Login
+    </a>
+
+    <a
+      class="nav-item"
+      *ngIf="isLoggedIn()"
+      (click)="onLogout(); closeMenu()">
+      Log Out
     </a>
   </div>
 </nav>

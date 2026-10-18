@@ -1,0 +1,5 @@
+.btn {
+  /* Leave space above Save and make it easier to click. */
+  margin-top: 16px;
+  padding: 10px 18px;
+}

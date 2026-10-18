@@ -106,23 +106,31 @@ export class Authentication {
 // Register method that leverages the register method in tripDataService
 // Because that method returns an observable, we subscribe to the
 // result and only process when the Observable condition is satisfied
-  public register(user: User, passwd: string) : void {
+  public register(
+    user: User,
+    passwd: string,
+    callback?: (success: boolean, message?: string) => void
+  ) : void {
     this.tripData.register(user,passwd)
       .subscribe({
         next: (value: any) => {
-          if(value)
-          {
-            console.log(value);
+          if(value?.token) {
+            // Save the token so the new user is signed in after registering.
             this.authResp = value;
             this.saveToken(this.authResp.token);
+            callback?.(true);
+          } else {
+            callback?.(false, 'Registration failed. Please try again.');
           }
         },
         error: (error: any) => {
-          console.log('Error: ' + error);
+          // Pass the API's message back to the form when registration fails.
+          callback?.(
+            false,
+            error?.error?.message || 'Registration failed. Please try again.'
+          );
         }
       })
   }
 
 }
-
-

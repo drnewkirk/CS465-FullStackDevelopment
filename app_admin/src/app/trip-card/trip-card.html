@@ -18,13 +18,14 @@
 
       <p class="trip-price">
         {{ trip.length }} only
-        {{ trip.perPerson | currency:'USD':'symbol' }} per person
+        {{ priceAmount(trip.perPerson) | currency:'USD':'symbol' }} per person
       </p>
 
-      <p
+      <!-- The saved description already contains paragraph tags, so use a div wrapper. -->
+      <div
         class="card-text trip-description"
         [innerHTML]="trip.description">
-      </p>
+      </div>
 
       <div class="trip-actions" *ngIf="isLoggedIn()">
         <button

@@ -32,4 +32,15 @@ export class TripCard implements OnInit {
     return this.authenticationService.isLoggedIn();
   }
 
+  // Remove thousands separators before handing the value to Angular's currency formatter.
+  public priceAmount(value: string | number): number | null {
+    const normalized = String(value).replace(/,/g, '').trim();
+    if (!normalized) {
+      return null;
+    }
+
+    const amount = Number(normalized);
+    return Number.isFinite(amount) ? amount : null;
+  }
+
 }

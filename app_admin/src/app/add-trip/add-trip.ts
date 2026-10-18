@@ -40,11 +40,18 @@ export class AddTrip implements OnInit {
     this.submitted = true;
     // Save valid form data through the shared API service, then return to the list.
     if (this.addForm.valid) {
-      this.tripService.addTrip(this.addForm.value)
+      const description = String(this.addForm.value.description).trim();
+      // Trip descriptions are displayed as HTML, so wrap the entered text as a paragraph.
+      const trip = {
+        ...this.addForm.value,
+        description: `<p>${description}</p>`
+      };
+
+      this.tripService.addTrip(trip)
         .subscribe({
           next: (data: any) => {
           console.log(data);
-          this.router.navigate(['']);
+          this.router.navigate(['/travel']);
         },
         error: (error: any) => {
           console.log('Error: ' + error);

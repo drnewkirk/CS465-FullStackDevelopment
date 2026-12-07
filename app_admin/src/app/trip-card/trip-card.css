@@ -1,0 +1,99 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.trip-card {
+  /* Keep the picture beside the trip details on larger screens. */
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 270px;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #FFF8E8;
+  border: 1px solid #E4D9C0;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.trip-card .card-header {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  background-color: #F3E8D2;
+  color: #263A38;
+  border-bottom: 1px solid #E4D9C0;
+}
+
+.trip-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.trip-image {
+  display: block;
+  flex: 0 0 34%;
+  width: 34%;
+  min-height: 270px;
+  object-fit: cover;
+}
+
+.trip-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 14px 20px 18px;
+}
+
+.trip-card .card-subtitle {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.trip-price {
+  flex: 0 0 auto;
+  margin: 12px 0;
+}
+
+.trip-description {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.trip-actions {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding-top: 4px;
+}
+
+@media (max-width: 640px) {
+  /* On small screens, put the picture above the details so they still fit. */
+  .trip-card {
+    flex-direction: column;
+  }
+
+  .trip-image {
+    flex: 0 0 190px;
+    width: 100%;
+    min-height: 190px;
+    max-height: 190px;
+  }
+
+  .trip-card .card-body {
+    padding: 14px 16px 18px;
+  }
+}

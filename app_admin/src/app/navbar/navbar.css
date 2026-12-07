@@ -1,0 +1,179 @@
+:host {
+  display: block;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1000;
+}
+
+
+.travel-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 18px;
+  box-sizing: border-box;
+  background-image: url('/assets/images/bg-navigation.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 0;
+}
+
+/* Logo */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  display: block;
+  max-width: 150px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+/* Hamburger button */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+
+  background: #F3E8D2;
+  border: 1px solid #E4D9C0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: #263A38;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+  background: #FFF8E8;
+}
+
+/* Slide-in navigation drawer */
+.navbar-menu {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(320px, 86vw);
+  height: 100vh;
+  height: 100dvh;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #FFF8E8;
+  border-left: 1px solid #E4D9C0;
+  box-shadow: -8px 0 24px rgba(38, 58, 56, 0.18);
+  z-index: 1002;
+  transform: translateX(102%);
+  visibility: hidden;
+  transition: transform 0.28s ease, visibility 0s linear 0.28s;
+}
+
+.navbar-menu.open {
+  /* Moving the drawer back to zero slides it onto the screen. */
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.28s ease;
+}
+
+.menu-backdrop {
+  /* Shade the page behind the drawer and catch clicks used to close it. */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.42);
+  cursor: default;
+  z-index: 1001;
+}
+
+.menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #E4D9C0;
+  background: #F3E8D2;
+  color: #263A38;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #263A38;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-close:hover {
+  background: #FFF8E8;
+}
+
+/* Menu links */
+.nav-item {
+  display: block;
+  padding: 12px 14px;
+  color: #263A38;
+  font-size: 15px;
+  text-decoration: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background-color: #F3E8D2;
+  color: #263A38;
+}
+
+/* Compact header on smaller screens */
+@media (max-width: 650px) {
+  .travel-navbar {
+    min-height: 58px;
+    padding: 6px 12px;
+  }
+
+  .navbar-logo img {
+    max-width: 125px;
+    max-height: 42px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-menu {
+    transition: none;
+  }
+}

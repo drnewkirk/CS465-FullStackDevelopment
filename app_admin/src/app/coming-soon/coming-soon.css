@@ -1,0 +1,14 @@
+.coming-soon-page {
+  /* Give the short placeholder message room to breathe. */
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.coming-soon-page h1 {
+  margin-bottom: 12px;
+}
+
+.coming-soon-page p {
+  margin-bottom: 20px;
+  color: #6c757d;
+}

@@ -1,0 +1,161 @@
+.home-page {
+  /* Two columns put the welcome message on the left and photos on the right. */
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+  min-height: min(680px, calc(100vh - 64px));
+  padding: 48px clamp(20px, 5vw, 64px);
+  box-sizing: border-box;
+}
+
+.home-intro {
+  max-width: 440px;
+}
+
+.home-logo {
+  display: block;
+  width: min(100%, 300px);
+  max-height: 150px;
+  margin-bottom: 34px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.home-intro h1 {
+  margin-bottom: 16px;
+  color: #263A38;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.home-intro p {
+  max-width: 360px;
+  color: #495a56;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.travel-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: 1px solid #263A38;
+  border-radius: 6px;
+  background: #263A38;
+  color: #FFF8E8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.travel-link:hover {
+  background: #3b5550;
+}
+
+.home-slideshow {
+  position: relative;
+  min-width: 0;
+  height: clamp(300px, 48vw, 560px);
+  overflow: hidden;
+  border: 8px solid #FFF8E8;
+  border-radius: 14px;
+  background: #F3E8D2;
+  box-shadow: 0 12px 32px rgba(38, 58, 56, 0.2);
+}
+
+.slideshow-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: slideshow-fade 0.7s ease;
+}
+
+.slideshow-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.slide-control {
+  /* Large edge buttons make it easy to browse the pictures. */
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 64px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: rgba(38, 58, 56, 0.7);
+  color: #FFF8E8;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.slide-control:hover {
+  background: rgba(38, 58, 56, 0.92);
+}
+
+.slide-previous {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.slide-next {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+.slide-indicators {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slide-indicators span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 248, 232, 0.65);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.slide-indicators span.active {
+  background: #FFF8E8;
+}
+
+@keyframes slideshow-fade {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  /* Stack the welcome message and photos when the screen is narrow. */
+  .home-page {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: auto;
+    padding: 40px 20px;
+  }
+
+  .home-intro {
+    max-width: 560px;
+  }
+
+  .home-logo {
+    width: min(72%, 260px);
+    margin-bottom: 24px;
+  }
+
+  .home-slideshow {
+    height: clamp(240px, 62vw, 420px);
+  }
+}

@@ -1,0 +1,39 @@
+
+<div class="card trip-card">
+  <!-- The photo sits beside the trip details on larger screens. -->
+  <img
+    src="assets/images/{{ trip.image }}"
+    alt="Trip to {{ trip.name }}"
+    class="trip-image">
+
+  <div class="trip-content">
+    <div class="card-header">
+      {{ trip.name }}
+    </div>
+
+    <div class="card-body">
+      <h6 class="card-subtitle text-muted">
+        {{ trip.resort }}
+      </h6>
+
+      <p class="trip-price">
+        {{ trip.length }} only
+        {{ priceAmount(trip.perPerson) | currency:'USD':'symbol' }} per person
+      </p>
+
+      <!-- The saved description already contains paragraph tags, so use a div wrapper. -->
+      <div
+        class="card-text trip-description"
+        [innerHTML]="trip.description">
+      </div>
+
+      <div class="trip-actions" *ngIf="isLoggedIn()">
+        <button
+          (click)="editTrip(trip)"
+          class="btn btn-info">
+          Edit Trip
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
